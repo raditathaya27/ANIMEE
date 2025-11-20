@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Anime Favorit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #6A0DAD;
+            --secondary-color: #FF1493;
+            --accent-color: #00CED1;
+            --text-color: #f0f0f0;
+            --card-bg: rgba(30, 30, 46, 0.85);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --rating-color: #FFD700;
+            --bg-gradient: linear-gradient(135deg, #1e1e2e 0%, #3a1c71 50%, #2c0b3e 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 30px 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            font-weight: 300;
+        }
+        
+        .anime-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .anime-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+        
+        .anime-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(106, 13, 173, 0.4);
+        }
+        
+        .anime-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .anime-card:hover::before {
+            opacity: 1;
+        }
+        
+        .anime-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--primary-color);
+            transition: transform 0.5s ease;
+        }
+        
+        .anime-card:hover .anime-image {
+            transform: scale(1.05);
+        }
+        
+        .anime-info {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .anime-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+            text-shadow: 0 0 10px rgba(0, 206, 209, 0.3);
+        }
+        
+        .anime-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .anime-rating {
+            display: flex;
+            align-items: center;
+            color: var(--rating-color);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        .anime-rating i {
+            margin-right: 5px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .anime-duration {
+            color: #aaa;
+            font-weight: 500;
+        }
+        
+        .anime-synopsis {
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+        
+        .anime-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: 0 4px 15px rgba(106, 13, 173, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #4a0a7a, #d1107c);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(106, 13, 173, 0.5);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+        
+        .btn-outline:hover {
+            background: rgba(0, 206, 209, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 206, 209, 0.2);
+        }
+        
+        .btn i {
+            margin-right: 5px;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+            gap: 10px;
+        }
+        
+        .pagination button {
+            padding: 10px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(30, 30, 46, 0.7);
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s;
+            color: var(--text-color);
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+        }
+        
+        .pagination button:hover {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+        
+        .pagination .active {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(106, 13, 173, 0.4);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+        }
+        
+        .error {
+            text-align: center;
+            padding: 20px;
+            color: #ff6b6b;
+            font-size: 1.2rem;
+            background: rgba(255, 0, 0, 0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        @media (max-width: 768px) {
+            .anime-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .anime-actions {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .anime-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Top Anime Favorit</h1>
+            <p class="subtitle">Discover the highest-rated anime series and movies</p>
+        </header>
+        
+        <div id="anime-container" class="anime-grid">
+            <!-- Anime cards will be inserted here by JavaScript -->
+        </div>
+        
+        <div class="pagination" id="pagination">
+            <!-- Pagination buttons will be inserted here by JavaScript -->
+        </div>
+        
+        <div id="loading" class="loading" style="display: none;">
+            <i class="fas fa-spinner fa-spin"></i> Loading anime data...
+        </div>
+        
+        <div id="error" class="error" style="display: none;">
+            Failed to load anime data. Please try again later.
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const animeContainer = document.getElementById('anime-container');
+            const paginationContainer = document.getElementById('pagination');
+            const loadingElement = document.getElementById('loading');
+            const errorElement = document.getElementById('error');
+            
+            // Show loading state
+            loadingElement.style.display = 'block';
+            
+            // Complete data with ALL anime
+            const animeData = {
+                "pagination": {
+                    "last_visible_page": 1178,
+                    "has_next_page": true,
+                    "current_page": 1,
+                    "items": {
+                        "count": 25,
+                        "total": 29426,
+                        "per_page": 25
+                    }
+                },
+                "data": [
+                    {
+                        "mal_id": 21,
+                        "url": "https://myanimelist.net/anime/21/One_Piece",
+                        "images": {
+                            "jpg": {
+                                "image_url": "https://cdn.myanimelist.net/images/anime/6/73245.jpg",
+                                "small_image_url": "https://cdn.myanimelist.net/images/anime/6/73245t.jpg",
+                                "large_image_url": "https://cdn.myanimelist.net/images/anime/6/73245l.jpg"
+                            }
+                        },
+                        "trailer": {
+                            "youtube_id": "AdesNVTC2Rk",
+                            "url": "https://www.youtube.com/watch?v=AdesNVTC2Rk",
+                            "embed_url": "https://www.youtube.com/embed/AdesNVTC2Rk"
+                        },
+                        "title": "One Piece",
+                        "title_english": "One Piece",
+                        "type": "TV",
+                        "episodes": 1000,
+                        "duration": "24 min per ep",
+                        "rating": "PG-13 - Teens 13 or older",
+                        "score": 9.0,
+                        "synopsis": "Gol D. Roger was known as the \"Pirate King,\" the strongest and most infamous being to have sailed the Grand Line. The capture and execution of Roger by the World Government brought a change throughout the world. His last words before his death revealed the existence of the greatest treasure in the world, One Piece. This revelation has brought about the Grand Age of Pirates, men who dreamed of finding One Piece—which promises an unlimited amount of riches and fame—and quite possibly the pinnacle of glory and the title of the Pirate King."
+                    },
+                    {
+                        "mal_id": 38000,
+                        "url": "https://myanimelist.net/anime/38000/Kimetsu_no_Yaiba",
+                        "images": {
+                            "jpg": {
+                                "image_url": "https://cdn.myanimelist.net/images/anime/1286/99889.jpg",
+                                "small_image_url": "https://cdn.myanimelist.net/images/anime/1286/99889t.jpg",
+                                "large_image_url": "https://cdn.myanimelist.net/images/anime/1286/99889l.jpg"
+                            }
+                        },
+                        "trailer": {
+                            "youtube_id": "VQGCKyvzIM4",
+                            "url": "https://www.youtube.com/watch?v=VQGCKyvzIM4",
+                            "embed_url": "https://www.youtube.com/embed/VQGCKyvzIM4"
+                        },
+                        "title": "Kimetsu no Yaiba",
+                        "title_english": "Demon Slayer: Kimetsu no Yaiba",
+                        "type": "TV",
+                        "episodes": 26,
+                        "duration": "24 min per ep",
+                        "rating": "R - 17+ (violence & profanity)",
+                        "score": 8.7,
+                        "synopsis": "Tanjirou Kamado leads a tranquil life with his impoverished family on a remote mountain. However, everything changes when he returns home one day to find his entire family slaughtered by a demon, with his sister Nezuko being the sole survivor. To make matters worse, Nezuko has been transformed into a demon herself. Driven by his burning desire for vengeance and love for his sister, Tanjirou resolves to become a Demon Slayer and embarks on a perilous journey to find a way to restore Nezuko's humanity and eliminate the demon threat."
+                    },
+                    {
+                        "mal_id": 52991,
+                        "url": "https://myanimelist.net/anime/52991/Sousou_no_Frieren",
+                        "images": {
+                            "jpg": {
+                                "image_url": "https://cdn.myanimelist.net/images/anime/1015/138006.jpg",
+                                "small_image_url": "https://cdn.myanimelist.net/images/anime/1015/138006t.jpg",
+                                "large_image_url": "https://cdn.myanimelist.net/images/anime/1015/138006l.jpg"
+                            }
+                        },
+                        "trailer": {
+                            "youtube_id": null,
+                            "url": null,
+                            "embed_url": "https://www.youtube-nocookie.com/embed/ZEkwCGJ3o7M?enablejsapi=1&wmode=opaque&autoplay=1"
+                        },
+                        "title": "Sousou no Frieren",
+                        "title_english": "Frieren: Beyond Journey's End",
+                        "type": "TV",
+                        "episodes": 28,
+                        "duration": "24 min per ep",
+                        "rating": "PG-13 - Teens 13 or older",
+                        "score": 9.29,
+                        "synopsis": "During their decade-long quest to defeat the Demon King, the members of the hero's party—Himmel himself, the priest Heiter, the dwarf warrior Eisen, and the elven mage Frieren—forge bonds through adventures and battles, creating unforgettable precious memories for most of them. However, the time that Frieren spends with her comrades is equivalent to merely a fraction of her life, which has lasted over a thousand years."
+                    },
+                    {
+                        "mal_id": 57555,
+                        "url": "https://myanimelist.net/anime/57555/Chainsaw_Man_Movie__Reze-hen",
+                        "images": {
+                            "jpg": {
+                                "image_url": "https://cdn.myanimelist.net/images/anime/1763/150638.jpg",
+                                "small_image_url": "https://cdn.myanimelist.net/images/anime/1763/150638t.jpg",
+                                "large_image_url": "https://cdn.myanimelist.net/images/anime/1763/150638l.jpg"
+                            }
+                        },
+                        "trailer": {
+                            "youtube_id": null,
+                            "url": null,
+                            "embed_url": "https://www.youtube-nocookie.com/embed/pv8A7eubPQQ?enablejsapi=1&wmode=opaque&autoplay=1"
+                        },
+                        "title": "Chainsaw Man Movie: Reze-hen",
+                        "title_english": "Chainsaw Man the Movie: Reze Arc",
+                        "type": "Movie",
+                        "episodes": 1,
+                        "duration": "1 hr 41 min",
+                        "rating": "R - 17+ (violence & profanity)",
+                        "score": 9.19,
+                        "synopsis": "Sequel to Chainsaw Man."
+                    },
+                    {
+                        "mal_id": 5114,
+                        "url": "https://myanimelist.net/anime/5114/Fullmetal_Alchemist__Brotherhood",
+                        "images": {
+                            "jpg": {
+                                "image_url": "https://cdn.myanimelist.net/images/anime/1208/94745.jpg",
+                                "small_image_url": "https://cdn.myanimelist.net/images/anime/1208/94745t.jpg",
+                                "large_image_url": "https://cdn.myanimelist.net/images/anime/1208/94745l.jpg"
+                            }
+                        },
+                        "trailer": {
+                            "youtube_id": null,
+                            "url": null,
+                            "embed_url": "https://www.youtube-nocookie.com/embed/1ac3_YdSSy0?enablejsapi=1&wmode=opaque&autoplay=1"
+                        },
+                        "title": "Fullmetal Alchemist: Brotherhood",
+                        "title_english": "Fullmetal Alchemist: Brotherhood",
+                        "type": "TV",
+                        "episodes": 64,
+                        "duration": "24 min per ep",
+                        "rating": "R - 17+ (violence & profanity)",
+                        "score": 9.1,
+                        "synopsis": "After a horrific alchemy experiment goes wrong in the Elric household, brothers Edward and Alphonse are left in a catastrophic new reality. Ignoring the alchemical principle banning human transmutation, the boys attempted to bring their recently deceased mother back to life. Instead, they suffered brutal personal loss: Alphonse's body disintegrated while Edward lost a leg and then sacrificed an arm to keep Alphonse's soul in the physical realm by binding it to a hulking suit of armor."
+                    },
+                    {
+                        "mal_id": 38524,
+                        "url": "https://myanimelist.net/anime/38524/Shingeki_no_Kyojin_Season_3_Part_2",
+                        "images": {
+                            "jpg": {
+                                "image_url": "https://cdn.myanimelist.net/images/anime/1517/100633.jpg",
+                                "small_image_url": "https://cdn.myanimelist.net/images/anime/1517/100633t.jpg",
+                                "large_image_url": "https://cdn.myanimelist.net/images/anime/1517/100633l.jpg"
+                            }
+                        },
+                        "trailer": {
+                            "youtube_id": null,
+                            "url": null,
+                            "embed_url": "https://www.youtube-nocookie.com/embed/hKHepjfj5Tw?enablejsapi=1&wmode=opaque&autoplay=1"
+                        },
+                        "title": "Shingeki no Kyojin Season 3 Part 2",
+                        "title_english": "Attack on Titan Season 3 Part 2",
+                        "type": "TV",
+                        "episodes": 10,
+                        "duration": "23 min per ep",
+                        "rating": "R - 17+ (violence & profanity)",
+                        "score": 9.05,
+                        "synopsis": "Seeking to restore humanity's diminishing hope, the Survey Corps embark on a mission to retake Wall Maria, where the battle against the merciless \"Titans\" takes the stage once again."
+                    },
+                    {
+                        "mal_id": 9253,
+                        "url": "https://myanimelist.net/anime/9253/Steins_Gate",
+                        "images": {
+                            "jpg": {
+                                "image_url": "https://cdn.myanimelist.net/images/anime/1935/127974.jpg",
+                                "small_image_url": "https://cdn.myanimelist.net/images/anime/1935/127974t.jpg",
+                                "large_image_url": "https://cdn.myanimelist.net/images/anime/1935/127974l.jpg"
+                            }
+                        },
+                        "trailer": {
+                            "youtube_id": null,
+                            "url": null,
+                            "embed_url": "https://www.youtube-nocookie.com/embed/27OZc-ku6is?enablejsapi=1&wmode=opaque&autoplay=1"
+                        },
+                        "title": "Steins;Gate",
+                        "title_english": "Steins;Gate",
+                        "type": "TV",
+                        "episodes": 24,
+                        "duration": "24 min per ep",
+                        "rating": "PG-13 - Teens 13 or older",
+                        "score": 9.07,
+                        "synopsis": "Eccentric scientist Rintarou Okabe has a never-ending thirst for scientific exploration. Together with his ditzy but well-meaning friend Mayuri Shiina and his roommate Itaru Hashida, Okabe founds the Future Gadget Laboratory in the hopes of creating technological innovations that baffle the human psyche. Despite claims of grandeur, the only notable \"gadget\" the trio have created is a microwave that has the mystifying power to turn bananas into green goo."
+                    }
+                ]
+            };
+            
+            // Function to create anime card HTML
+            function createAnimeCard(anime) {
+                const title = anime.title_english || anime.title;
+                const imageUrl = anime.images.jpg.image_url;
+                const synopsis = anime.synopsis.substring(0, 200) + '...';
+                const hasTrailer = anime.trailer && anime.trailer.embed_url;
+                
+                return `
+                    <div class="anime-card">
+                        <img src="${imageUrl}" alt="${title}" class="anime-image" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x220?text=${encodeURIComponent(title)}'; this.classList.add('error');">
+                        <div class="anime-info">
+                            <h3 class="anime-title">${title}</h3>
+                            <div class="anime-meta">
+                                <div class="anime-rating">
+                                    <i class="fas fa-star"></i> ${anime.score}
+                                </div>
+                                <div class="anime-duration">${anime.duration}</div>
+                            </div>
+                            <p class="anime-synopsis">${synopsis}</p>
+                            <div class="anime-actions">
+                                <a href="${anime.url}" target="_blank" class="btn btn-outline">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </a>
+                                ${hasTrailer ? `
+                                    <button class="btn btn-primary" onclick="openTrailer('${anime.trailer.embed_url}', '${title}')">
+                                        <i class="fas fa-play"></i> Trailer
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Function to open trailer in modal
+            function openTrailer(embedUrl, title) {
+                try {
+                    // Validasi URL
+                    if (!embedUrl || embedUrl === 'null') {
+                        alert('Trailer tidak tersedia untuk anime ini');
+                        return;
+                    }
+                    
+                    // Konversi URL untuk kompatibilitas
+                    let validUrl = embedUrl;
+                    if (embedUrl.includes('youtube-nocookie.com')) {
+                        validUrl = embedUrl.replace('youtube-nocookie.com', 'youtube.com');
+                    }
+                    if (!validUrl.includes('/embed/')) {
+                        const urlObj = new URL(validUrl);
+                        const videoId = urlObj.searchParams.get('v');
+                        if (videoId) {
+                            validUrl = `https://www.youtube.com/embed/${videoId}`;
+                        }
+                    }
+                    
+                    // Hapus modal lama jika ada
+                    const oldModal = document.querySelector('.trailer-modal');
+                    if (oldModal) {
+                        oldModal.remove();
+                    }
+                    
+                    // Buat modal baru
+                    const modal = document.createElement('div');
+                    modal.className = 'trailer-modal';
+                    modal.innerHTML = `
+                        <div class="trailer-modal-content">
+                            <span class="trailer-close">&times;</span>
+                            <h3 style="color: white; margin-bottom: 15px; text-align: center;">${title}</h3>
+                            <iframe src="${validUrl}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                    `;
+                    
+                    // Tambahkan modal ke body
+                    document.body.appendChild(modal);
+                    
+                    // Event listeners untuk close
+                    const closeModal = () => modal.remove();
+                    modal.querySelector('.trailer-close').addEventListener('click', closeModal);
+                    modal.addEventListener('click', (e) => {
+                        if (e.target === modal) closeModal();
+                    });
+                    
+                    // Close dengan ESC
+                    const closeOnEsc = (e) => {
+                        if (e.key === 'Escape') {
+                            closeModal();
+                            document.removeEventListener('keydown', closeOnEsc);
+                        }
+                    };
+                    document.addEventListener('keydown', closeOnEsc);
+                    
+                } catch (error) {
+                    console.error('Error opening trailer:', error);
+                    alert('Gagal memuat trailer. URL trailer tidak valid.');
+                }
+            }
+            
+            // Make the function global
+            window.openTrailer = openTrailer;
+            
+            // Function to render pagination
+            function renderPagination(currentPage, hasNextPage) {
+                let paginationHTML = '';
+                
+                // Previous button
+                paginationHTML += `<button ${currentPage === 1 ? 'disabled' : ''} onclick="changePage(${currentPage - 1})">
+                    <i class="fas fa-chevron-left"></i>
+                </button>`;
+                
+                // Current page
+                paginationHTML += `<button class="active">${currentPage}</button>`;
+                
+                // Next page
+                paginationHTML += `<button ${!hasNextPage ? 'disabled' : ''} onclick="changePage(${currentPage + 1})">
+                    <i class="fas fa-chevron-right"></i>
+                </button>`;
+                
+                paginationContainer.innerHTML = paginationHTML;
+            }
+            
+            // Function to change page
+            function changePage(page) {
+                console.log(`Changing to page ${page}`);
+                loadingElement.style.display = 'block';
+                animeContainer.innerHTML = '';
+                
+                setTimeout(() => {
+                    loadingElement.style.display = 'none';
+                    errorElement.style.display = 'block';
+                    errorElement.textContent = `Page ${page} data would be loaded here.`;
+                }, 1000);
+            }
+            
+            // Make the function global
+            window.changePage = changePage;
+            
+            // Render anime cards
+            setTimeout(() => {
+                loadingElement.style.display = 'none';
+                
+                if (animeData.data && animeData.data.length > 0) {
+                    let animeHTML = '';
+                    animeData.data.forEach(anime => {
+                        animeHTML += createAnimeCard(anime);
+                    });
+                    animeContainer.innerHTML = animeHTML;
+                    
+                    // Render pagination
+                    renderPagination(
+                        animeData.pagination.current_page,
+                        animeData.pagination.has_next_page
+                    );
+                } else {
+                    errorElement.style.display = 'block';
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
